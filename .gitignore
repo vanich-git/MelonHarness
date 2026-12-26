@@ -1,0 +1,27 @@
+# macOS / AppleDouble
+.DS_Store
+._*
+.AppleDouble
+
+# Build outputs & dependencies
+.build/
+DerivedData/
+dist/
+dist-*/
+node_modules/
+*.log
+.cache*/
+
+# Local signing keys and generated env files
+**/linux-manifest-signing-key.pem
+*.pem
+.env
+.env.*
+
+# Legacy V1 workspace kept locally, not part of the public repository
+/MelonHarness/
+/MelonHarness.xcodeproj/
+/Scripts/
+/Design/
+/project.yml
+/Обновить Melon Harness.command

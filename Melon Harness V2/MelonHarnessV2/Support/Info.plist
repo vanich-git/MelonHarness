@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>ru</string>
+    <key>CFBundleDisplayName</key>
+    <string>Melon Harness</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>CFBundleIconName</key>
+    <string>AppIcon</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleLocalizations</key>
+    <array>
+        <string>ru</string>
+        <string>en</string>
+    </array>
+    <key>CFBundleName</key>
+    <string>$(PRODUCT_NAME)</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.3.0</string>
+    <key>CFBundleVersion</key>
+    <string>0.3.0</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.developer-tools</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.0</string>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>Melon Harness uses Apple Events only when a command you run needs them.</string>
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <true/>
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+    </dict>
+    <key>NSDocumentsFolderUsageDescription</key>
+    <string>Melon Harness открывает папки проектов в «Документах», которые вы выбрали для работы.</string>
+    <key>NSDesktopFolderUsageDescription</key>
+    <string>Melon Harness открывает выбранные вами папки проектов и файлы на Рабочем столе.</string>
+    <key>NSDownloadsFolderUsageDescription</key>
+    <string>Melon Harness сохраняет скачанные во встроенном браузере файлы в папку «Загрузки» и открывает выбранные вами папки.</string>
+    <key>NSRemovableVolumesUsageDescription</key>
+    <string>Melon Harness работает с проектами, которые вы открыли на внешних и съёмных дисках.</string>
+    <key>NSNetworkVolumesUsageDescription</key>
+    <string>Melon Harness работает с проектами, которые вы открыли на сетевых томах.</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Melon Harness записывает голос для голосового ввода в композер.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>Melon Harness распознаёт речь, чтобы вставить текст в сообщение.</string>
+    <key>NSHumanReadableCopyright</key>
+    <string>© 2026 Melon Harness</string>
+    <key>NSPrincipalClass</key>
+    <string>NSApplication</string>
+</dict>
+</plist>

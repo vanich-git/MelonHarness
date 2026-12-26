@@ -1,0 +1,89 @@
+{
+  "name": "melon-harness-linux",
+  "productName": "Melon Harness",
+  "desktopName": "melon-harness.desktop",
+  "version": "0.3.0",
+  "description": "Melon Harness for Linux — AI coding agent with local tools and MCP",
+  "main": "src/main/main.js",
+  "author": {
+    "name": "Melon",
+    "email": "support@melon.su"
+  },
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "start:headless": "electron . --no-sandbox",
+    "test": "node --test tests/*.test.js",
+    "dist:linux": "bash scripts/build-linux.sh",
+    "universal:linux": "node scripts/build-universal-installer.js",
+    "release:linux": "bash scripts/release-linux.sh"
+  },
+  "devDependencies": {
+    "electron": "42.11.18",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "su.melon.harness",
+    "productName": "Melon Harness",
+    "artifactName": "MelonHarness-${version}-linux-${arch}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json",
+      "!tests/**"
+    ],
+    "asar": false,
+    "linux": {
+      "category": "Development",
+      "icon": "assets/icon.png",
+      "executableName": "melon-harness",
+      "synopsis": "Melon Harness AI coding agent",
+      "description": "Native desktop AI coding agent with local tools, MCP, terminal and browser automation.",
+      "target": [
+        {
+          "target": "tar.gz",
+          "arch": [
+            "x64",
+            "arm64",
+            "armv7l"
+          ]
+        },
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64",
+            "arm64",
+            "armv7l"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64",
+            "arm64",
+            "armv7l"
+          ]
+        }
+      ],
+      "desktop": {
+        "entry": {
+          "Name": "Melon Harness",
+          "Comment": "AI coding agent",
+          "Categories": "Development;Utility;",
+          "Terminal": "false",
+          "Type": "Application"
+        }
+      },
+      "maintainer": "Melon <support@melon.su>",
+      "vendor": "Melon",
+      "syncDesktopName": true
+    },
+    "afterPack": "scripts/after-pack.js"
+  },
+  "homepage": "https://melon.su/apps/melon-harness"
+}

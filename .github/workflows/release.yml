@@ -1,0 +1,106 @@
+name: Release
+
+# Manual release workflow. Builds both platform packages and attaches them to an
+# existing GitHub Release (or creates the release when it does not exist).
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (for example v0.3.0)
+        required: true
+        type: string
+      title:
+        description: Release title
+        required: true
+        type: string
+      notes_file:
+        description: Path to release notes Markdown in the repository
+        required: false
+        default: docs/releases/v0.3.0.md
+        type: string
+      prerelease:
+        description: Mark the release as a pre-release
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  macos:
+    name: Build macOS release
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Build and package
+        working-directory: Melon Harness V2
+        env:
+          MELON_RELEASE_NOTES: ${{ inputs.title }}
+        run: ./Scripts/release.sh
+      - name: Upload macOS artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-release
+          path: Melon Harness V2/dist/release/*
+          if-no-files-found: error
+
+  linux:
+    name: Build Linux release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Linux version/package-lock.json
+      - name: Build and package
+        working-directory: Linux version
+        env:
+          MELON_RELEASE_NOTES: ${{ inputs.title }}
+        run: |
+          npm ci --no-audit --no-fund
+          npm run release:linux
+      - name: Upload Linux artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-release
+          path: |
+            Linux version/dist/MelonHarness-*-linux-*
+            Linux version/dist/latest-linux.json
+          if-no-files-found: error
+
+  publish:
+    name: Publish GitHub Release
+    needs: [macos, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          TITLE: ${{ inputs.title }}
+          NOTES_FILE: ${{ inputs.notes_file }}
+          PRERELEASE: ${{ inputs.prerelease }}
+        run: |
+          find artifacts -name '._*' -delete
+          mapfile -t files < <(find artifacts -type f | sort)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No release artifacts found" >&2
+            exit 1
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${files[@]}" --clobber
+          else
+            flags=()
+            if [ "$PRERELEASE" = "true" ]; then flags+=(--prerelease); fi
+            gh release create "$TAG" "${files[@]}" --title "$TITLE" --notes-file "$NOTES_FILE" --target "$GITHUB_SHA" "${flags[@]}"
+          fi

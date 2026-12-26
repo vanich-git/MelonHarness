@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    name: macOS build & self-test
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Build, self-test and browser self-test
+        working-directory: Melon Harness V2
+        run: ./Scripts/ci.sh
+      - name: Upload self-test logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-selftest-logs
+          path: |
+            /tmp/melon-ci-selftest.log
+            /tmp/melon-ci-browser.log
+
+  linux:
+    name: Linux tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Linux version
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Linux version/package-lock.json
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check JavaScript syntax
+        run: |
+          for f in src/main/*.js src/renderer/*.js scripts/*.js; do
+            node --check "$f"
+          done
+      - name: Run tests
+        run: npm test

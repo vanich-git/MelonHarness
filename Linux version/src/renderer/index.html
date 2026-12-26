@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: file:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'">
+  <title>Melon Harness</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <header id="topbar" class="topbar"></header>
+    <nav id="rail" class="rail" aria-label="Основная навигация"></nav>
+    <aside id="sidebar" class="sidebar glass frosted-glass" aria-label="Проекты и чаты"></aside>
+    <main id="main" class="main glass frosted-glass">
+      <section id="content" class="content"></section>
+      <section id="composerArea" class="composer-area">
+        <div id="changesPillHost" class="changes-pill-host"></div>
+        <div id="todoStrip" class="todo-strip"></div>
+        <div id="presentedRow" class="todo-strip"></div>
+        <div id="queueCard" class="queue-card-host"></div>
+        <div id="planApprovalBar" class="todo-strip"></div>
+        <div id="goalBar" class="todo-strip"></div>
+        <div id="questionCard" class="question-card-host" aria-live="polite"></div>
+        <div id="pausedBar" class="paused-bar-host"></div>
+        <div id="connectBanner" class="connect-banner-host"></div>
+        <div id="composer" class="composer">
+          <div id="agentPhase" class="agent-phase" role="status" aria-live="polite" hidden></div>
+          <div id="contextWarning" class="context-warning" role="status" aria-live="polite" hidden></div>
+          <div id="attachmentRow" class="attachments"></div>
+          <textarea id="composerInput" class="composer-input" rows="1" placeholder="Что сделать в проекте?"></textarea>
+          <div class="composer-row">
+            <button id="plusButton" class="composer-icon-btn" data-action="plus-toggle" title="Вложения и действия" aria-label="Вложения и действия"></button>
+            <button id="accessButton" class="composer-text-btn" data-action="access-open"></button>
+            <span class="composer-spacer"></span>
+            <span class="composer-tools-right">
+              <button id="modelButton" class="composer-text-btn" data-action="model-picker-open" title="Выбрать модель и reasoning effort"></button>
+              <button id="limitsButton" class="composer-circle-btn" data-action="limits-open" title="Лимиты, Чек Ин и контекст" aria-label="Лимиты и контекст"></button>
+            </span>
+            <button id="pauseButton" class="pause-button" data-action="agent-pause-toggle" aria-label="Поставить агента на паузу" title="Пауза" hidden></button>
+            <button id="sendButton" class="send-button" data-action="send" aria-label="Отправить сообщение" title="Отправить (Enter)"></button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <aside id="rightPanel" class="right-panel glass frosted-glass" hidden></aside>
+  </div>
+  <div id="overlay"></div>
+  <div id="p2PopoverHost"></div>
+  <div id="toastHost" role="status" aria-live="polite"></div>
+  <input type="file" id="attachFileInput" multiple hidden>
+  <input type="file" id="attachImageInput" accept="image/*" multiple hidden>
+  <script src="app.js"></script>
+  <script src="vendor/qrcode.js"></script>
+  <script src="parity.js"></script>
+</body>
+</html>
