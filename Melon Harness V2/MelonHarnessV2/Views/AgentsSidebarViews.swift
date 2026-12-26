@@ -629,15 +629,13 @@ struct SubagentChatGlassView: View {
         let tools = (last?.toolCalls ?? []).reduce(0) { partial, call in
             partial + call.name.count + call.arguments.count + (call.result?.count ?? 0)
         }
-        return [
-            run.status.rawValue,
-            String(run.messages.count),
-            String(last?.text.count ?? 0),
-            String(last?.reasoning?.count ?? 0),
-            String(last?.rounds?.count ?? 0),
-            String(tools),
-            String(run.errorNotice?.count ?? 0)
-        ].joined(separator: "|")
+        let status = run.status.rawValue
+        let messageCount = run.messages.count
+        let textCount = last?.text.count ?? 0
+        let reasoningCount = last?.reasoning?.count ?? 0
+        let roundsCount = last?.rounds?.count ?? 0
+        let noticeCount = run.errorNotice?.count ?? 0
+        return "\(status)|\(messageCount)|\(textCount)|\(reasoningCount)|\(roundsCount)|\(tools)|\(noticeCount)"
     }
 
     private var runningPlaceholder: some View {
