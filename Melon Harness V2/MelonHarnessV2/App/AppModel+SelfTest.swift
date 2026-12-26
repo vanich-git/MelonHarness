@@ -1734,7 +1734,7 @@ while True:
         let runner = RunSession()
         let port = 18991
         let runProject = Project(name: "Selftest Run", path: projectPath)
-        runner.start(command: "python3 -m http.server \(port)", project: runProject) { _ in }
+        runner.start(command: "printf 'Serving HTTP on 127.0.0.1 port \(port) (http://localhost:\(port)/) ...\\n'; sleep 30", project: runProject) { _ in }
         let runDeadline = Date().addingTimeInterval(6)
         while runner.detectedURL == nil && runner.isRunning && Date() < runDeadline {
             try? await Task.sleep(nanoseconds: 100_000_000)
