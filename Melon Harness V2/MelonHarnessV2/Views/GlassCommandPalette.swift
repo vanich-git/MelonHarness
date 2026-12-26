@@ -40,7 +40,7 @@ struct GlassCommandPalette: View {
         PaletteCommand(id: "hotkeys", title: "Горячие клавиши", subtitle: "Шпаргалка по сочетаниям", icon: "keyboard") { $0.openHotkeys() },
         PaletteCommand(id: "backup", title: "Резервная копия…", subtitle: "ZIP настроек (можно с паролем)", icon: "square.and.arrow.down") { $0.exportBackupPanel() },
         PaletteCommand(id: "restore", title: "Восстановить из копии…", subtitle: "Проверка архива", icon: "square.and.arrow.up") { $0.restoreBackupPanel() },
-        PaletteCommand(id: "check-updates", title: "Проверить обновления", subtitle: "melon.su", icon: "arrow.triangle.2.circlepath") { model in
+        PaletteCommand(id: "check-updates", title: "Проверить обновления", subtitle: "GitHub Releases", icon: "arrow.triangle.2.circlepath") { model in
             Task { await model.appUpdates.check(manual: true) }
         }
     ]

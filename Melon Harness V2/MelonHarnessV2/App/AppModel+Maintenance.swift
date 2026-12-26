@@ -159,7 +159,7 @@ extension AppModel {
         lines.append("Подключение: \(connectionState.isConnected ? "на связи" : "нет связи")")
         lines.append("Данные приложения: \(dataDirectory.path)")
         lines.append("Резервные копии: " + ["harness.bak.1.json", "harness.bak.2.json", "harness.bak.3.json"].joined(separator: ", "))
-        lines.append("Сеть: модель \(config.baseURL) · melon.su (обновления, аккаунт, каталог плагинов)")
+        lines.append("Сеть: модель \(config.baseURL) · GitHub Releases (обновления) · melon.su (аккаунт, каталог плагинов)")
         lines.append("Ядро: \(CoreRegistry.manifest.version) · плагинов: \((CoreRegistry.manifest.plugins ?? []).count)")
         lines.append("Секреты: \(secrets.backendSummary)")
         lines.append("Журнал: \(LogService.shared.logURL.path)")

@@ -190,13 +190,13 @@ enum AppUpdateVersion {
 
 // MARK: - Service
 
-/// Self-update for Melon Harness through melon.su.
+/// Self-update for Melon Harness through GitHub Releases.
 ///
-/// The manifest is fetched from a fixed HTTPS endpoint on melon.su, the DMG
-/// and its redirects must stay on `melon.su` (or a subdomain), the archive is
-/// verified by SHA-256 and by `codesign --verify --deep --strict`, and the
-/// bundle swap happens in a detached script that rolls back if the new app
-/// does not start.
+/// The manifest is fetched from `releases/latest/download/latest-macos.json` on
+/// github.com, the DMG and its redirects must stay on GitHub (or its release
+/// CDN hosts), the archive is verified by SHA-256 and by
+/// `codesign --verify --deep --strict`, and the bundle swap happens in a
+/// detached script that rolls back if the new app does not start.
 @MainActor
 final class AppUpdateService: ObservableObject {
     nonisolated static let defaultManifestURL = URL(string: "https://github.com/vanich-git/MelonHarness/releases/latest/download/latest-macos.json")!

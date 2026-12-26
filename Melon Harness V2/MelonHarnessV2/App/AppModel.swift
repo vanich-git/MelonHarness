@@ -1538,8 +1538,8 @@ final class AppModel: ObservableObject {
 
     // MARK: - Schedules
 
-    /// Checks melon.su for a new app build shortly after launch and then once
-    /// an hour; `check(manual: false)` itself throttles to one network call an hour.
+    /// Checks GitHub Releases for a new app build shortly after launch and then
+    /// once an hour; `check(manual: false)` itself throttles to one network call an hour.
     func startAppUpdateTimer() {
         appUpdateTimer?.invalidate()
         let timer = Timer(timeInterval: AppUpdateService.periodicCheckInterval, repeats: true) { [weak self] _ in
